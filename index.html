@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Hamza Madoo · Android Engineer</title>
+  <meta name="description" content="Hamza Madoo — Senior Software Engineer, Android. Automotive, smartphone, Smart TV and wearables. An interactive retro portfolio.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b1020'/%3E%3Cpath d='M3 3h2v4h6V3h2v10h-2V9H5v4H3z' fill='%2334e0a1'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <canvas id="horizon" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Status bar -->
+  <header class="statusbar">
+    <div class="statusbar-inner">
+      <span class="stat"><span class="k">PLAYER</span><span class="v" data-bind="short"></span></span>
+      <span class="stat"><span class="k">CLASS</span><span class="v" data-bind="className"></span></span>
+      <span class="stat"><span class="k">XP</span><span class="v"><span data-bind="experience"></span>&nbsp;YRS</span></span>
+      <span class="stat"><span class="k">BASE</span><span class="v" data-bind="baseShort"></span></span>
+      <span class="stat"><span class="k">CLOCK</span><span class="v" id="clock">--:--</span></span>
+      <span class="spacer"></span>
+      <button class="sb-btn" id="sound-btn" title="Toggle beeps" aria-pressed="false">♪ OFF</button>
+      <button class="sb-btn" id="theme-btn" title="Toggle day / night">◐</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <button class="chip-badge" id="chip-badge" aria-label="Initials badge"><span data-bind="initials"></span></button>
+    <div class="hero-text">
+      <h1 class="hero-name" data-bind="name"></h1>
+      <p class="hero-role"><span data-bind="role"></span> <span class="caret">▌</span></p>
+      <div class="terminal" id="boot" role="status" aria-live="polite">
+        <span class="prompt">&gt;</span> <span class="typed"></span>
+        <div class="terminal-foot"><span class="dots"></span><span>click to skip ▸</span></div>
+      </div>
+      <div class="link-row" id="hero-links"></div>
+      <p class="open-banner" id="open-banner" hidden></p>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <nav class="menu" aria-label="Main menu">
+    <a class="tile" data-id="about"     href="#about"><span class="t-ic">▤</span><span class="t-title">ABOUT</span><span class="t-desc">Who is behind the build.</span></a>
+    <a class="tile" data-id="skills"    href="#skills"><span class="t-ic">◈</span><span class="t-title">SKILLS</span><span class="t-desc">Flip cards. Filter by type.</span></a>
+    <a class="tile" data-id="missions"  href="#missions"><span class="t-ic">⚑</span><span class="t-title">MISSIONS</span><span class="t-desc">Experience log, newest first.</span></a>
+    <a class="tile" data-id="academy"   href="#academy"><span class="t-ic">▲</span><span class="t-title">ACADEMY</span><span class="t-desc">Degrees & certifications.</span></a>
+    <a class="tile" data-id="languages" href="#languages"><span class="t-ic">≡</span><span class="t-title">LANGUAGES</span><span class="t-desc">Spoken, not compiled.</span></a>
+    <a class="tile" data-id="contact"   href="#contact"><span class="t-ic">✉</span><span class="t-title">CONTACT</span><span class="t-desc">Open a channel.</span></a>
+  </nav>
+
+  <main>
+    <section class="section" id="about">
+      <h2 class="sec-title">ABOUT <span class="sec-sub">// readme.md</span></h2>
+      <div class="panel" id="about-body"></div>
+      <div class="panel panel-dim">
+        <div class="panel-label">SIDE QUESTS</div>
+        <div class="tags" id="side-quests"></div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <h2 class="sec-title">SKILL CARDS <span class="sec-sub">// tap a card to flip</span></h2>
+      <div class="filters" id="filters" role="toolbar" aria-label="Filter skills"></div>
+      <div class="cards" id="cards"></div>
+      <div class="panel panel-dim">
+        <div class="panel-label">FULL TOOLKIT</div>
+        <div class="tags" id="toolkit"></div>
+      </div>
+    </section>
+
+    <section class="section" id="missions">
+      <h2 class="sec-title">MISSION LOG <span class="sec-sub">// experience</span></h2>
+      <div class="timeline" id="mission-list"></div>
+    </section>
+
+    <section class="section" id="academy">
+      <h2 class="sec-title">ACADEMY <span class="sec-sub">// education &amp; trophies</span></h2>
+      <div class="timeline" id="academy-list"></div>
+      <div class="trophies" id="trophy-list"></div>
+    </section>
+
+    <section class="section" id="languages">
+      <h2 class="sec-title">LANGUAGES <span class="sec-sub">// i18n</span></h2>
+      <div class="panel" id="language-list"></div>
+    </section>
+
+    <section class="section" id="badges">
+      <h2 class="sec-title">BADGES <span class="sec-sub">// interact to unlock</span></h2>
+      <div class="badge-grid" id="badge-list"></div>
+      <p class="hint">Hint: press <kbd>/</kbd> to open the console.</p>
+    </section>
+
+    <section class="section" id="contact">
+      <h2 class="sec-title">CONTACT <span class="sec-sub">// open a channel</span></h2>
+      <div class="panel">
+        <p>The quickest way to reach me is by email or LinkedIn.</p>
+        <div class="link-row" id="contact-links"></div>
+      </div>
+    </section>
+
+    <section class="section devmode" id="devmode" hidden>
+      <h2 class="sec-title">DEVELOPER OPTIONS <span class="sec-sub">// unlocked</span></h2>
+      <div class="panel panel-accent">
+        <p>You are now a developer. This page is plain HTML, CSS and JavaScript — no framework, no build step, no tracking.</p>
+        <div class="dev-toggles">
+          <label><input type="checkbox" id="dev-bounds"> Show layout bounds</label>
+          <label><input type="checkbox" id="dev-motion"> Pause animations</label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> <span data-bind="name"></span></p>
+    <p class="footer-sig">HM-OS · BUILD 1.0</p>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/extras.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
