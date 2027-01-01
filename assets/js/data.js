@@ -30,9 +30,9 @@ window.SITE = {
     ],
 
     about: [
-      "Software Engineer with <b>10 years of experience</b> and Modern Android Development (MAD) skills, building, testing and scaling software across <b>Automotive, Smartphone, Smart TV and Wearable</b> platforms.",
-      "I apply <b>clean architecture</b> and system-design principles to deliver scalable, reliable, user-centred software inside cross-functional Agile/Scrum teams — and I use <b>agentic, AI-assisted workflows</b> for code generation, review and debugging.",
-      "Today I co-engineer multi-module <b>Android Automotive HMI</b> software with premium German OEMs at e.solutions GmbH in Erlangen."
+      "I'm a Senior Android Engineer with <b>10 years of experience</b> building apps for <b>cars, phones, Smart TVs and wearables</b>.",
+      "At e.solutions GmbH in Erlangen, I build <b>Android Automotive</b> software with premium German OEMs. I own shipped <b>Jetpack Compose</b> interfaces from end to end, and build reusable components and SDKs used across 3 car brands.",
+      "I care about <b>clean architecture</b>, solid tests and usable interfaces, backed by an <b>M.Sc. in Usability Engineering</b>. I use <b>AI agents</b> daily for coding, review and debugging, and I review everything they produce before merging."
     ],
 
     sideQuests: ["Hosting & organizing social events", "Running", "Reading", "Cooking"]
